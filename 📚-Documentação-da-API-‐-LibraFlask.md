@@ -1,5 +1,3 @@
-# 📚 Documentação da API - LibraFlask
-
 Esta API RESTful fornece endpoints para autenticação de usuários, administração, e gerenciamento de livros.
 
 ## 🔐 Autenticação
