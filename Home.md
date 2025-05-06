@@ -63,12 +63,6 @@ Para detalhes sobre o uso da API e dos endpoints disponíveis, acesse:
 
 ---
 
-## 🤝 Contribuições
-
-Pull requests são bem-vindos! Sinta-se à vontade para abrir issues e propor melhorias.
-
----
-
 ## 📄 Licença
 
 Este projeto está sob a licença MIT.
