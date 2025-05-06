@@ -56,11 +56,11 @@ Authorization: Bearer <JWT_TOKEN>
 
 ```json
 {
-	"username": "user01",
-	"nome": "Jhon User",
-	"password": "pass1234",
-	"email": "email.example@email.com",
-	"password_confirmation": "pass1234"
+    "username": "user01",
+    "nome": "Jhon User",
+    "password": "pass1234",
+    "email": "email.example@email.com",
+    "password_confirmation": "pass1234"
 }
 ```
 
@@ -81,15 +81,18 @@ Authorization: Bearer <JWT_TOKEN>
 
 ## 🛡️ Rotas de Administrador
 
+Executando a API, é recomendado configrar as rotar do cors de acesso administrativo apenas para origens locais. Não exponha rotas administrativas.
+
 ### `POST /admin/login`
 
-**Descrição:** Login de administrador.
+**Descrição:** Login de administrador
+
 **Body JSON:**
 
 ```json
 {
-  "username": "admin",
-  "password": "senha"
+    "username": "admin_01",
+    "password": "pass1234#aDMIN",
 }
 ```
 
@@ -110,8 +113,10 @@ Authorization: Bearer <JWT_TOKEN>
 
 ```json
 {
-  "username": "admin",
-  "password": "senha"
+  "username": "admin_01",
+  "nome": "Doe Admin",
+  "password": "pass1234Admin",
+  "password_confirmation": "pass1234Admin"
 }
 ```
 
@@ -119,7 +124,11 @@ Authorization: Bearer <JWT_TOKEN>
 
 ```json
 {
-  "message": "Administrador registrado com sucesso!"
+  "message": "Usuário registrado com sucesso!",
+  "user": {
+    "nome": "Doe Admin",
+    "username": "admin_01"
+  }
 }
 ```
 
@@ -127,7 +136,7 @@ Authorization: Bearer <JWT_TOKEN>
 
 ## 📚 Gerenciamento de Livros
 
-Todas as rotas abaixo **exigem autenticação JWT**.
+Todas as rotas abaixo **exigem token de autenticação JWT** obtida durante o login de usuário.
 
 ---
 
@@ -152,6 +161,7 @@ Authorization: Bearer <JWT_TOKEN>
     "genero": "culinaria",
     "sinopse": "Descricao do livro",
   }
+  // Ou mais livros, se tiver...
 ]
 ```
 
@@ -171,7 +181,10 @@ Authorization: Bearer <JWT_TOKEN>
 ```json
 {
   "titulo": "Novo Livro",
-  "autor": "Autor do Livro"
+  "autor": "Outro Autor"
+  "ano": "Tue, 13 Sep 2005 00:00:00 GMT",
+  "genero": "culinaria",
+  "sinopse": "Descricao do livro",
 }
 ```
 
@@ -179,9 +192,12 @@ Authorization: Bearer <JWT_TOKEN>
 
 ```json
 {
-  "id": 1,
+  "id": 2,
   "titulo": "Novo Livro",
-  "autor": "Autor do Livro"
+  "autor": "Autor do Livro",
+  "ano": "Tue, 13 Sep 2005 00:00:00 GMT",
+  "genero": "culinaria",
+  "sinopse": "Descricao do livro",
 }
 ```
 
@@ -203,6 +219,9 @@ Authorization: Bearer <JWT_TOKEN>
   "id": 1,
   "titulo": "Livro A",
   "autor": "Autor A"
+  "ano": "Tue, 13 Sep 2005 00:00:00 GMT",
+  "genero": "culinaria",
+  "sinopse": "Descricao do livro",
 }
 ```
 
@@ -222,7 +241,10 @@ Authorization: Bearer <JWT_TOKEN>
 ```json
 {
   "titulo": "Livro Atualizado",
-  "autor": "Autor Atualizado"
+  "autor": "Autor Atualizado",
+  "ano": "2005-09-13",
+  "genero": "novo genero",
+  "sinopse": "Nova sinopse [..]"
 }
 ```
 
@@ -233,6 +255,9 @@ Authorization: Bearer <JWT_TOKEN>
   "id": 1,
   "titulo": "Livro Atualizado",
   "autor": "Autor Atualizado"
+  "ano": "Tue, 13 Sep 2005 00:00:00 GMT",
+  "genero": "novo genero",
+  "sinopse": "Nova sinopse [..]"
 }
 ```
 
@@ -261,7 +286,10 @@ Authorization: Bearer <JWT_TOKEN>
 {
   "id": 1,
   "titulo": "Novo Título",
-  "autor": "Autor Antigo"
+  "autor": "Autor Antigo",
+  "ano": "Tue, 13 Sep 2005 00:00:00 GMT",
+  "genero": "terror"
+  "sinopse": "Sinopse ..."
 }
 ```
 
@@ -288,9 +316,9 @@ Authorization: Bearer <JWT_TOKEN>
 
 ## ❗️ Códigos de Erro Comuns
 
-* `400`: Requisição mal formatada ou token inválido.
-* `401`: Não autorizado (token ausente ou inválido).
-* `404`: Recurso não encontrado.
-* `406`: Falha na operação (ex: dados inválidos para login ou registro).
-* `201`: Recurso criado com sucesso.
-* `200`: Requisição bem-sucedida.
+- `400`: Requisição mal formatada ou token inválido.
+- `401`: Não autorizado (token ausente ou inválido).
+- `404`: Recurso não encontrado.
+- `406`: Falha na operação (ex: dados inválidos para login ou registro).
+- `201`: Recurso criado com sucesso.
+- `200`: Requisição bem-sucedida.
