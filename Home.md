@@ -59,7 +59,7 @@ A API estará disponível em:
 ## 📖 Documentação dos endpoints
 
 Para detalhes sobre o uso da API e dos endpoints disponíveis, acesse:
-👉 [Wiki da aplicação](https://github.com/9erikSantos6/LibraFlaskBack/wiki/Documenta%C3%A7%C3%A3o-da-API-%E2%80%90-LibraFlask)
+📚 [Documentação da API](https://github.com/9erikSantos6/LibraFlaskBack/wiki/Documenta%C3%A7%C3%A3o-da-API-%E2%80%90-LibraFlask)
 
 ---
 
