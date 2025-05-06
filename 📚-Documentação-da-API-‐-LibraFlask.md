@@ -34,7 +34,7 @@ Authorization: Bearer <JWT_TOKEN>
 
 ```json
 {
-  "username": "usuario",
+  "email": "email.example@email.com",
   "password": "senha"
 }
 ```
@@ -56,8 +56,11 @@ Authorization: Bearer <JWT_TOKEN>
 
 ```json
 {
-  "username": "usuario",
-  "password": "senha"
+	"username": "user01",
+	"nome": "Jhon User",
+	"password": "pass1234",
+	"email": "email.example@email.com",
+	"password_confirmation": "pass1234"
 }
 ```
 
@@ -65,7 +68,12 @@ Authorization: Bearer <JWT_TOKEN>
 
 ```json
 {
-  "message": "Usuário registrado com sucesso!"
+  "message": "Usuário registrado com sucesso!",
+  "user": {
+    "email": "email.example@email.com",
+    "nome": "Jhon User",
+    "username": "user01"
+  }
 }
 ```
 
@@ -140,6 +148,9 @@ Authorization: Bearer <JWT_TOKEN>
     "id": 1,
     "titulo": "Livro A",
     "autor": "Autor A"
+    "ano": "Tue, 13 Sep 2005 00:00:00 GMT",
+    "genero": "culinaria",
+    "sinopse": "Descricao do livro",
   }
 ]
 ```
