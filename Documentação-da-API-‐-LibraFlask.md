@@ -161,7 +161,6 @@ Authorization: Bearer <JWT_TOKEN>
     "genero": "culinaria",
     "sinopse": "Descricao do livro",
   }
-  // Ou mais livros, se tiver...
 ]
 ```
 
